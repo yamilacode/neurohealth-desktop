@@ -1,0 +1,45 @@
+# Visual Studio / .NET archivos temporales y compilados
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# Archivos de usuario de Visual Studio
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.launchSettings.json
+
+# Publicaciones e instaladores compilados (se distribuyen por GitHub Releases)
+[Pp]ublish/
+publish/
+Output/
+InstallerOutput/
+Demo/*.exe
+Demo/*.dll
+Demo/*.pdb
+Demo/*.deps.json
+Demo/*.runtimeconfig.json
+
+# Cachés de NuGet y paquetes
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Archivos temporales del sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

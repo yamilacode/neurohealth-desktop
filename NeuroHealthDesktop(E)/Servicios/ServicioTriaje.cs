@@ -33,7 +33,7 @@
             // Reglas del enunciado: rangos intermedios
             return (signos.Saturacion >= 90 && signos.Saturacion <= 94) ||
                    (signos.Pulso >= 100 && signos.Pulso <= 120) ||
-                   (signos.Temperatura >= 38.0 && signos.Temperatura <= 38.9) ||
+                   (signos.Temperatura >= 38.0 && signos.Temperatura < 39.0) ||
                    (signos.Dolor >= 6 && signos.Dolor <= 8);
         }
     }

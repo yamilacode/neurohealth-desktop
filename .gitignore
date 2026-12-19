@@ -31,6 +31,11 @@ Demo/*.pdb
 Demo/*.deps.json
 Demo/*.runtimeconfig.json
 
+# Documentos y recursos locales de cátedra
+InformeTecnico.pdf
+**/README_ESQUELETO.txt
+**/neurohealth_txt_prueba.zip
+
 # Cachés de NuGet y paquetes
 *.nupkg
 *.snupkg

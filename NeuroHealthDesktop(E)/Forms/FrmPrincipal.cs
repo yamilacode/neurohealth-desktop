@@ -1,6 +1,7 @@
 ﻿using NeuroHealthDesktop.Repositorios;
 using NeuroHealthDesktop.Servicios;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing; // Necesario para pintar los colores de las filas
 using System.Threading;
 using System.Threading.Tasks;
@@ -28,6 +29,12 @@ namespace NeuroHealthDesktop.Forms
 			progressBarEvaluacion.Visible = false;
 		}
 
+		[MemberNotNull(
+			nameof(repositorioPacientes),
+			nameof(repositorioObservaciones),
+			nameof(servicioTriaje),
+			nameof(servicioPacientes),
+			nameof(servicioObservaciones))]
 		private void InicializarDependencias()
 		{
 			// Inicialización de los archivos físicos y los servicios del motor lógico
@@ -41,12 +48,12 @@ namespace NeuroHealthDesktop.Forms
 
 		private void ConfigurarGrillas()
 		{
-			// Configuramos las columnas para ambas grillas visuales
-			ConfigurarGrillaPacientes(dgvColaEspera, false);
-			ConfigurarGrillaPacientes(dgvPacientesAdmitidos, true);
+			// Configuramos las columnas para ambas grillas incluyendo Tipo de paciente y Nivel
+			ConfigurarGrillaPacientes(dgvColaEspera, "Nivel");
+			ConfigurarGrillaPacientes(dgvPacientesAdmitidos, "Triaje");
 		}
 
-		private void ConfigurarGrillaPacientes(DataGridView grilla, bool mostrarNivelTexto)
+		private void ConfigurarGrillaPacientes(DataGridView grilla, string tituloNivel)
 		{
 			grilla.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 			grilla.MultiSelect = false;
@@ -59,23 +66,28 @@ namespace NeuroHealthDesktop.Forms
 			grilla.Columns.Add("Dni", "DNI");
 			grilla.Columns.Add("NombreApellido", "Nombre Completo");
 			grilla.Columns.Add("Edad", "Edad");
-			grilla.Columns.Add("Motivo", "Motivo de Consulta");
+			grilla.Columns.Add("Tipo", "Tipo");
+			grilla.Columns.Add("Motivo", "Motivo");
+			grilla.Columns.Add("Nivel", tituloNivel);
 
-			if (mostrarNivelTexto)
-			{
-				grilla.Columns.Add("Nivel", "Triaje (Gravedad)");
-			}
-
-			// Mapeamos las propiedades exactas de la clase Paciente (Dni, NombreApellido, Edad, Motivo, Nivel)
+			// Mapeamos las propiedades exactas de la clase Paciente y ajustamos proporciones
 			grilla.Columns[0].DataPropertyName = "Dni";
-			grilla.Columns[1].DataPropertyName = "NombreApellido";
-			grilla.Columns[2].DataPropertyName = "Edad";
-			grilla.Columns[3].DataPropertyName = "Motivo";
+			grilla.Columns[0].FillWeight = 15;
 
-			if (mostrarNivelTexto)
-			{
-				grilla.Columns[4].DataPropertyName = "Nivel";
-			}
+			grilla.Columns[1].DataPropertyName = "NombreApellido";
+			grilla.Columns[1].FillWeight = 26;
+
+			grilla.Columns[2].DataPropertyName = "Edad";
+			grilla.Columns[2].FillWeight = 9;
+
+			grilla.Columns[3].DataPropertyName = "Tipo";
+			grilla.Columns[3].FillWeight = 14;
+
+			grilla.Columns[4].DataPropertyName = "Motivo";
+			grilla.Columns[4].FillWeight = 21;
+
+			grilla.Columns[5].DataPropertyName = "Nivel";
+			grilla.Columns[5].FillWeight = 15;
 
 			grilla.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 		}
@@ -176,15 +188,21 @@ namespace NeuroHealthDesktop.Forms
 
 		private void dgvPacientesAdmitidos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
 		{
-			// verificamos que la celda actualizandose este en la columna de nivel
-			if (dgvPacientesAdmitidos.Columns[e.ColumnIndex].DataPropertyName != "Nivel")
+			if (e.RowIndex < 0 || e.ColumnIndex < 0)
 			{
 				return;
 			}
 
-			// Pintamos las filas de la grilla según la urgencia del paciente
-			NivelUrgencia? nivel = (NivelUrgencia?)e.Value;
-			DataGridViewCell celda = dgvPacientesAdmitidos.Rows[e.RowIndex].Cells[e.ColumnIndex];
+			DataGridView grilla = (DataGridView)sender;
+
+			// Verificamos que la celda actualizándose esté en la columna de Nivel
+			if (grilla.Columns[e.ColumnIndex].DataPropertyName != "Nivel" || e.Value is not NivelUrgencia nivel)
+			{
+				return;
+			}
+
+			// Pintamos la celda de estado/urgencia según el nivel del paciente
+			DataGridViewCell celda = grilla.Rows[e.RowIndex].Cells[e.ColumnIndex];
 			switch (nivel)
 			{
 				case NivelUrgencia.Rojo:
@@ -205,25 +223,31 @@ namespace NeuroHealthDesktop.Forms
 						celda.Style.ForeColor = Color.Black;
 						break;
 					}
-				default:
+				case NivelUrgencia.SinEvaluar:
 					{
+						celda.Style.BackColor = Color.Gainsboro;
+						celda.Style.ForeColor = Color.Black;
 						break;
 					}
 			}
 		}
 
-		//al darle doble click a algun paciente en cualquiera de las 2 grillas, muestra su descripcion en un messagebox
+		// Al darle doble click a algún paciente en cualquiera de las 2 grillas, muestra su descripción en un MessageBox
 		private void grillaPacienteDobleClick(object sender, DataGridViewCellEventArgs e)
 		{
-			DataGridView grilla = (DataGridView)sender;
+			if (e.RowIndex < 0)
+			{
+				return;
+			}
 
+			DataGridView grilla = (DataGridView)sender;
 			DataGridViewRow fila = grilla.Rows[e.RowIndex];
 			Paciente? paciente = (Paciente?)fila.DataBoundItem;
 			if (paciente == null)
 			{
 				return;
 			}
-			MessageBox.Show(paciente.ObtenerDescripcion(), "Descripcion del paciente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			MessageBox.Show(paciente.ObtenerDescripcion(), "Descripción del paciente", MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 	}
 }

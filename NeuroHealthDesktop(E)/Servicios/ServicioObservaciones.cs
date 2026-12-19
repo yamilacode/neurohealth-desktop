@@ -17,14 +17,16 @@ namespace NeuroHealthDesktop.Servicios
 
         public ResultadoOperacion<Observacion> AgregarObservacion(long dniPaciente, string texto)
         {
-            // VALIDACIÓN DEL TEXTO: Verificar que no esté vacío o lleno de espacios en blanco
-            if (string.IsNullOrWhiteSpace(texto))
+            // VALIDACIÓN DEL TEXTO: Verificar que no esté vacío ni contenga únicamente caracteres inválidos
+            if (string.IsNullOrWhiteSpace(texto) || string.IsNullOrWhiteSpace(texto.Replace("|", "")))
             {
                 return ResultadoOperacion<Observacion>.Error("El texto de la observación no puede estar vacío.");
             }
 
+            string textoLimpio = RepositorioObservacionesArchivo.LimpiarTextoPlano(texto);
+
             // VALIDACIÓN DEL PACIENTE: El paciente debe existir en el sistema
-            Paciente paciente = repositorioPacientes.BuscarPorDni(dniPaciente)!;
+            Paciente? paciente = repositorioPacientes.BuscarPorDni(dniPaciente);
             if (paciente == null)
             {
                 return ResultadoOperacion<Observacion>.Error("No se encontró ningún paciente registrado con el DNI ingresado.");
@@ -38,7 +40,7 @@ namespace NeuroHealthDesktop.Servicios
 
             // PROCESAMIENTO: Si pasa todas las validaciones, generamos el ID correspondiente
             int proximoId = repositorioObservaciones.ObtenerProximoId();
-            Observacion nuevaObservacion = new Observacion(proximoId, dniPaciente, texto);
+            Observacion nuevaObservacion = new Observacion(proximoId, dniPaciente, textoLimpio);
 
             // GUARDADO: Se envía al repositorio para que impacte en observaciones.txt
             repositorioObservaciones.Agregar(nuevaObservacion);

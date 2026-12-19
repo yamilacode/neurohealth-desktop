@@ -59,7 +59,7 @@
 			lblTitulo.Name = "lblTitulo";
 			lblTitulo.Size = new Size(396, 32);
 			lblTitulo.TabIndex = 0;
-			lblTitulo.Text = "NeuroHealth Desktop - Esqueleto";
+			lblTitulo.Text = "NeuroHealth Desktop";
 			// 
 			// lblColaEspera
 			// 
@@ -115,6 +115,7 @@
 			dgvColaEspera.Size = new Size(560, 210);
 			dgvColaEspera.TabIndex = 3;
 			dgvColaEspera.CellDoubleClick += grillaPacienteDobleClick;
+			dgvColaEspera.CellFormatting += dgvPacientesAdmitidos_CellFormatting;
 			// 
 			// dgvPacientesAdmitidos
 			// 

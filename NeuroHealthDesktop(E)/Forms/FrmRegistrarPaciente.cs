@@ -24,8 +24,13 @@ namespace NeuroHealthDesktop.Forms
 
         private void ConfigurarEstadoInicial()
         {
+            nudPulso.Value = 75;
+            nudTemperatura.Value = 36.5m;
+            nudSaturacion.Value = 98;
+            txtPresion.Text = "120/80";
+
             cmbTipoPaciente.SelectedItem = TipoPaciente.Guardia;
-			ActualizarCamposAdicionales(TipoPaciente.Guardia);
+            ActualizarCamposAdicionales(TipoPaciente.Guardia);
         }
 
         private void cmbTipoPaciente_SelectedIndexChanged(object sender, EventArgs e)
@@ -39,8 +44,24 @@ namespace NeuroHealthDesktop.Forms
 
         private void ActualizarCamposAdicionales(TipoPaciente tipo)
         {
-			this.txtAdultoResponsable.Enabled = tipo == TipoPaciente.Pediatrico;
-			this.chkRequiereCamilla.Enabled = tipo == TipoPaciente.Guardia;
+            bool esPediatrico = tipo == TipoPaciente.Pediatrico;
+            this.txtAdultoResponsable.Enabled = esPediatrico;
+            this.chkRequiereCamilla.Enabled = !esPediatrico;
+
+            if (esPediatrico)
+            {
+                chkRequiereCamilla.Checked = false;
+                if (nudEdad.Value > 17)
+                {
+                    nudEdad.Value = 10;
+                }
+                nudEdad.Maximum = 17;
+            }
+            else
+            {
+                txtAdultoResponsable.Clear();
+                nudEdad.Maximum = 120;
+            }
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -73,7 +94,7 @@ namespace NeuroHealthDesktop.Forms
 			}
 
 			//validacion nombre
-			string nombreApellido = txtNombreApellido.Text;
+			string nombreApellido = txtNombreApellido.Text.Replace("|", "-").Trim();
 			if (string.IsNullOrWhiteSpace(nombreApellido))
 			{
 				MessageBox.Show("Por favor, ingrese el nombre completo del paciente.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -117,7 +138,7 @@ namespace NeuroHealthDesktop.Forms
 			{
 				case TipoPaciente.Pediatrico:
 					{
-						string adultoResponsable = txtAdultoResponsable.Text;
+						string adultoResponsable = txtAdultoResponsable.Text.Replace("|", "-").Trim();
 						if (string.IsNullOrWhiteSpace(adultoResponsable)) {
 							MessageBox.Show("Para pacientes pediátricos es obligatorio registrar un Adulto Responsable.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 							return null;

@@ -26,8 +26,8 @@
         public virtual string ObtenerDescripcion()
         {
             return $"{Dni} - {NombreApellido} - ({Edad} Años) - Motivo: {Motivo}\n\n" +
-				$"Pulso: {Signos.Pulso} - Temperatura: {Signos.Temperatura} - Presion: {Signos.Presion} - Saturacion: {Signos.Saturacion} - Dolor: {Signos.Dolor}\n" +
-				$"Fecha de ingreso: {FechaIngreso} - Nivel de urgencia: {Nivel}";
+                $"Pulso: {Signos.Pulso} lpm - Temperatura: {Signos.Temperatura:0.0} °C - Presión: {Signos.Presion} - Saturación: {Signos.Saturacion}% - Dolor: {Signos.Dolor}/10\n" +
+                $"Fecha de ingreso: {FechaIngreso:dd/MM/yyyy HH:mm} - Nivel de urgencia: {Nivel}";
         }
     }
 }

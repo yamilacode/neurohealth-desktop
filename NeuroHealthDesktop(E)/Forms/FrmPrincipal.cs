@@ -16,6 +16,7 @@ namespace NeuroHealthDesktop.Forms
 		private IServicioTriaje servicioTriaje;
 		private ServicioPacientes servicioPacientes;
 		private ServicioObservaciones servicioObservaciones;
+		private string motorPersistenciaActivo = string.Empty;
 
 		public FrmPrincipal()
 		{
@@ -25,7 +26,8 @@ namespace NeuroHealthDesktop.Forms
 			ConfigurarGrillas();
 			ActualizarGrillas();
 
-			lblEstado.Text = "Sistema NeuroHealth iniciado y listo para operar.";
+			Text = $"NeuroHealth Desktop — [{motorPersistenciaActivo}]";
+			lblEstado.Text = $"Sistema listo. Persistencia activa: {motorPersistenciaActivo}.";
 			progressBarEvaluacion.Visible = false;
 		}
 
@@ -37,11 +39,25 @@ namespace NeuroHealthDesktop.Forms
 			nameof(servicioObservaciones))]
 		private void InicializarDependencias()
 		{
-			// Inicialización de los archivos físicos y los servicios del motor lógico
-			repositorioPacientes = new RepositorioPacientesArchivo();
-			repositorioObservaciones = new RepositorioObservacionesArchivo();
-			servicioTriaje = new ServicioTriaje();
+			// Modo híbrido: usa SQL Server (NeuroHealthDB) por defecto y cae a archivos locales si SQL Server no está disponible
+			string modoConfigurado = ConexionDB.ObtenerModoPersistencia();
+			bool usarSql = !modoConfigurado.Equals("Archivos", StringComparison.OrdinalIgnoreCase) &&
+			               ConexionDB.ProbarConexion(out _);
 
+			if (usarSql)
+			{
+				repositorioPacientes = new RepositorioPacientesSql();
+				repositorioObservaciones = new RepositorioObservacionesSql();
+				motorPersistenciaActivo = "SQL Server (NeuroHealthDB)";
+			}
+			else
+			{
+				repositorioPacientes = new RepositorioPacientesArchivo();
+				repositorioObservaciones = new RepositorioObservacionesArchivo();
+				motorPersistenciaActivo = "Archivos locales";
+			}
+
+			servicioTriaje = new ServicioTriaje();
 			servicioPacientes = new ServicioPacientes(repositorioPacientes, servicioTriaje);
 			servicioObservaciones = new ServicioObservaciones(repositorioObservaciones, repositorioPacientes);
 		}

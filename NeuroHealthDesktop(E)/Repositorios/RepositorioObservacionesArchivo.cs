@@ -10,19 +10,7 @@ namespace NeuroHealthDesktop.Repositorios
 
         public RepositorioObservacionesArchivo()
         {
-            string rutaDatos = "./Datos";
-            if (!Directory.Exists(rutaDatos))
-            {
-                Directory.CreateDirectory(rutaDatos);
-            }
-
-            rutaArchivo = Path.Combine(rutaDatos, "observaciones.txt");
-            if (!File.Exists(rutaArchivo))
-            {
-                using (File.Create(rutaArchivo))
-                {
-                }
-            }
+            rutaArchivo = RutasDatosLocales.ObtenerRutaArchivo("observaciones.txt");
         }
 
         public void Agregar(Observacion observacion)

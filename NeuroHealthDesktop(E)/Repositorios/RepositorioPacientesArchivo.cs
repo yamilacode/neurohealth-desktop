@@ -10,19 +10,7 @@ namespace NeuroHealthDesktop.Repositorios
 
         public RepositorioPacientesArchivo()
         {
-            string rutaDatos = "./Datos";
-            if (!Directory.Exists(rutaDatos))
-            {
-                Directory.CreateDirectory(rutaDatos);
-            }
-
-            rutaArchivo = Path.Combine(rutaDatos, "pacientes.txt");
-            if (!File.Exists(rutaArchivo))
-            {
-                using (File.Create(rutaArchivo))
-                {
-                }
-            }
+            rutaArchivo = RutasDatosLocales.ObtenerRutaArchivo("pacientes.txt");
         }
 
         public void Agregar(Paciente paciente)

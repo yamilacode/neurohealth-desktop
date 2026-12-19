@@ -13,6 +13,8 @@ namespace NeuroHealthDesktop.Forms
         {
             InitializeComponent();
             this.servicioObservaciones = servicioObservaciones;
+            txtDni.MaxLength = 9;
+            txtObservacion.MaxLength = 500;
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
@@ -85,13 +87,13 @@ namespace NeuroHealthDesktop.Forms
                 return 0;
             }
 
-            if (!long.TryParse(dniTexto, out long dni) || dni <= 0)
+            if (!int.TryParse(dniTexto, out int dniInt) || dniInt <= 0)
             {
                 MessageBox.Show("El DNI debe ser un número entero válido y positivo.", "Error de Formato", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return 0;
             }
 
-            return dni;
+            return dniInt;
         }
 
         private void btnCerrar_Click(object sender, EventArgs e)

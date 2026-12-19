@@ -24,9 +24,27 @@ namespace NeuroHealthDesktop.Forms
 
         private void ConfigurarEstadoInicial()
         {
+            // Alineamos límites de controles con las restricciones CHECK de SQL Server (NeuroHealthDB)
+            txtDni.MaxLength = 9;
+            txtNombreApellido.MaxLength = 100;
+            txtPresion.MaxLength = 20;
+            txtAdultoResponsable.MaxLength = 100;
+
+            nudPulso.Minimum = 1;
+            nudPulso.Maximum = 250;
             nudPulso.Value = 75;
+
+            nudTemperatura.Minimum = 30.0m;
+            nudTemperatura.Maximum = 45.0m;
             nudTemperatura.Value = 36.5m;
+
+            nudSaturacion.Minimum = 0;
+            nudSaturacion.Maximum = 100;
             nudSaturacion.Value = 98;
+
+            nudDolor.Minimum = 0;
+            nudDolor.Maximum = 10;
+
             txtPresion.Text = "120/80";
 
             cmbTipoPaciente.SelectedItem = TipoPaciente.Guardia;
@@ -86,12 +104,13 @@ namespace NeuroHealthDesktop.Forms
 
 		private Paciente? CrearPacienteDesdeFormulario()
 		{
-			//validacion dni
-			bool exitoDni = long.TryParse(txtDni.Text, out long dni);
-			if (!exitoDni || dni <= 0) {
-				MessageBox.Show("Por favor ingrese un DNI numerico positivo", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			//validacion dni (compatible con tipo INT de SQL Server)
+			bool exitoDni = int.TryParse(txtDni.Text.Trim(), out int dniInt);
+			if (!exitoDni || dniInt <= 0) {
+				MessageBox.Show("Por favor ingrese un DNI numérico válido y positivo.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return null;
 			}
+			long dni = dniInt;
 
 			//validacion nombre
 			string nombreApellido = txtNombreApellido.Text.Replace("|", "-").Trim();

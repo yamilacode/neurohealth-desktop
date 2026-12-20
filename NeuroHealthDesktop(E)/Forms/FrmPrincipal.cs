@@ -22,6 +22,12 @@ namespace NeuroHealthDesktop.Forms
 		{
 			InitializeComponent();
 
+			Icon? iconoApp = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+			if (iconoApp != null)
+			{
+				Icon = iconoApp;
+			}
+
 			InicializarDependencias();
 			ConfigurarGrillas();
 			ActualizarGrillas();

@@ -54,6 +54,23 @@ La cadena de conexión puede personalizarse en `appsettings.json` (por ejemplo, 
 
 ---
 
+## Instalación en Windows
+
+El proyecto incluye soporte completo de empaquetado como instalador nativo para Windows 10/11 (**autocontenido**, sin requerir que el equipo destino tenga instalado el runtime de .NET 10):
+
+1. Ejecutar **`NeuroHealthSetup-2.0.0.exe`** (disponible en la sección *Releases* o compilándolo localmente).
+2. Seguir el asistente de instalación (permite crear acceso directo en el Escritorio y en el Menú Inicio, e incluye desinstalador estándar de Windows).
+3. Al abrirse, si el equipo cuenta con SQL Server / LocalDB y la base `NeuroHealthDB`, se conectará automáticamente; de lo contrario operará con persistencia local en `%LOCALAPPDATA%\NeuroHealthDesktop\Datos`.
+
+### Generar el instalador localmente
+
+```powershell
+dotnet publish "NeuroHealthDesktop(E)/NeuroHealthDesktop.csproj" -c Release -r win-x64 --self-contained true -o "publish/win-x64"
+iscc "Installer/NeuroHealthSetup.iss"
+```
+
+---
+
 ## Requisitos y ejecución en desarrollo
 
 - **Sistema Operativo:** Windows 10 / 11

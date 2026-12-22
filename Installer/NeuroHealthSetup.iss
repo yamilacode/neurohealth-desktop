@@ -1,7 +1,7 @@
 ; Script de instalación para Windows - NeuroHealth Desktop (Inno Setup 6)
 
 #define MyAppName "NeuroHealth Desktop"
-#define MyAppVersion "2.1.0"
+#define MyAppVersion "2.2.0"
 #define MyAppPublisher "Yamila Peña"
 #define MyAppURL "https://github.com/yamilacode/neurohealth-desktop"
 #define MyAppExeName "NeuroHealthDesktop.exe"

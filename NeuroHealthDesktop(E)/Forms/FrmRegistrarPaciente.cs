@@ -11,7 +11,7 @@ namespace NeuroHealthDesktop.Forms
         public FrmRegistrarPaciente(ServicioPacientes servicioPacientes)
         {
             InitializeComponent();
-            Tema.AplicarFormulario(this);
+            Tema.InicializarVentana(this);
             this.servicioPacientes = servicioPacientes;
             CargarCombos();
             ConfigurarEstadoInicial();
@@ -52,7 +52,7 @@ namespace NeuroHealthDesktop.Forms
             ActualizarCamposAdicionales(TipoPaciente.Guardia);
         }
 
-        private void cmbTipoPaciente_SelectedIndexChanged(object sender, EventArgs e)
+        private void cmbTipoPaciente_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (cmbTipoPaciente.SelectedItem != null)
             {
@@ -83,7 +83,7 @@ namespace NeuroHealthDesktop.Forms
             }
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private void btnGuardar_Click(object? sender, EventArgs e)
         {
 			Paciente? nuevoPaciente = CrearPacienteDesdeFormulario();
 			if (nuevoPaciente == null)
@@ -213,7 +213,7 @@ namespace NeuroHealthDesktop.Forms
 			return true;
 		}
 
-        private void btnCancelar_Click(object sender, EventArgs e)
+        private void btnCancelar_Click(object? sender, EventArgs e)
         {
             Close();
         }

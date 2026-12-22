@@ -1,26 +1,36 @@
-﻿namespace NeuroHealthDesktop.Forms
+﻿#nullable enable
+namespace NeuroHealthDesktop.Forms
 {
     partial class FrmPrincipal
     {
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer? components = null;
 
-        private System.Windows.Forms.Label lblTitulo;
-        private System.Windows.Forms.Label lblColaEspera;
-        private System.Windows.Forms.Label lblPacientesAdmitidos;
-        private System.Windows.Forms.Label lblEstado;
-        private System.Windows.Forms.Label lblAyudaPrincipal;
+        private Panel panelBanner = null!;
+        private TableLayoutPanel panelKpis = null!;
+        private Label lblKpiEsperaValor = null!;
+        private Label lblKpiRojosValor = null!;
+        private Label lblKpiAmarillosValor = null!;
+        private Label lblKpiVerdesValor = null!;
 
-        private System.Windows.Forms.DataGridView dgvColaEspera;
-        private System.Windows.Forms.DataGridView dgvPacientesAdmitidos;
+        private TableLayoutPanel panelGrillas = null!;
+        private Label lblColaEspera = null!;
+        private Label lblPacientesAdmitidos = null!;
+        private Label lblBadgeEspera = null!;
+        private Label lblBadgeAdmitidos = null!;
 
-        private System.Windows.Forms.Button btnNuevoPaciente;
-        private System.Windows.Forms.Button btnEvaluarPaciente;
-        private System.Windows.Forms.Button btnObservaciones;
-        private System.Windows.Forms.Button btnEstadisticas;
-        private System.Windows.Forms.Button btnActualizar;
-        private System.Windows.Forms.Button btnSalir;
+        private DataGridView dgvColaEspera = null!;
+        private DataGridView dgvPacientesAdmitidos = null!;
 
-        private System.Windows.Forms.ProgressBar progressBarEvaluacion;
+        private Panel panelInferior = null!;
+        private Button btnNuevoPaciente = null!;
+        private Button btnEvaluarPaciente = null!;
+        private Button btnObservaciones = null!;
+        private Button btnEstadisticas = null!;
+        private Button btnActualizar = null!;
+        private Button btnSalir = null!;
+
+        private ProgressBar progressBarEvaluacion = null!;
+        private Label lblEstado = null!;
 
         protected override void Dispose(bool disposing)
         {
@@ -31,214 +41,334 @@
             base.Dispose(disposing);
         }
 
-		private void InitializeComponent()
-		{
-			lblTitulo = new Label();
-			lblColaEspera = new Label();
-			lblPacientesAdmitidos = new Label();
-			lblEstado = new Label();
-			lblAyudaPrincipal = new Label();
-			dgvColaEspera = new DataGridView();
-			dgvPacientesAdmitidos = new DataGridView();
-			btnNuevoPaciente = new Button();
-			btnEvaluarPaciente = new Button();
-			btnObservaciones = new Button();
-			btnEstadisticas = new Button();
-			btnActualizar = new Button();
-			btnSalir = new Button();
-			progressBarEvaluacion = new ProgressBar();
-			((System.ComponentModel.ISupportInitialize)dgvColaEspera).BeginInit();
-			((System.ComponentModel.ISupportInitialize)dgvPacientesAdmitidos).BeginInit();
-			SuspendLayout();
-			// 
-			// lblTitulo
-			// 
-			lblTitulo.AutoSize = true;
-			lblTitulo.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
-			lblTitulo.Location = new Point(20, 15);
-			lblTitulo.Name = "lblTitulo";
-			lblTitulo.Size = new Size(396, 32);
-			lblTitulo.TabIndex = 0;
-			lblTitulo.Text = "NeuroHealth Desktop";
-			// 
-			// lblColaEspera
-			// 
-			lblColaEspera.AutoSize = true;
-			lblColaEspera.BackColor = SystemColors.Highlight;
-			lblColaEspera.FlatStyle = FlatStyle.Flat;
-			lblColaEspera.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-			lblColaEspera.ForeColor = SystemColors.HighlightText;
-			lblColaEspera.Location = new Point(24, 92);
-			lblColaEspera.Name = "lblColaEspera";
-			lblColaEspera.Size = new Size(140, 19);
-			lblColaEspera.TabIndex = 2;
-			lblColaEspera.Text = "Pacientes en Espera";
-			// 
-			// lblPacientesAdmitidos
-			// 
-			lblPacientesAdmitidos.AutoSize = true;
-			lblPacientesAdmitidos.BackColor = SystemColors.HotTrack;
-			lblPacientesAdmitidos.FlatStyle = FlatStyle.Flat;
-			lblPacientesAdmitidos.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-			lblPacientesAdmitidos.ForeColor = SystemColors.HighlightText;
-			lblPacientesAdmitidos.Location = new Point(610, 92);
-			lblPacientesAdmitidos.Name = "lblPacientesAdmitidos";
-			lblPacientesAdmitidos.Size = new Size(145, 19);
-			lblPacientesAdmitidos.TabIndex = 4;
-			lblPacientesAdmitidos.Text = "Pacientes Admitidos";
-			// 
-			// lblEstado
-			// 
-			lblEstado.AutoSize = true;
-			lblEstado.Location = new Point(24, 445);
-			lblEstado.Name = "lblEstado";
-			lblEstado.Size = new Size(167, 15);
-			lblEstado.TabIndex = 13;
-			lblEstado.Text = "Estado del sistema / mensajes.";
-			// 
-			// lblAyudaPrincipal
-			// 
-			lblAyudaPrincipal.AutoSize = true;
-			lblAyudaPrincipal.Location = new Point(24, 58);
-			lblAyudaPrincipal.Name = "lblAyudaPrincipal";
-			lblAyudaPrincipal.Size = new Size(593, 15);
-			lblAyudaPrincipal.TabIndex = 1;
-			lblAyudaPrincipal.Text = "Bienvenido al Sistema de Gestión de Guardia. Seleccione una acción en la barra inferior para comenzar a operar.";
-			// 
-			// dgvColaEspera
-			// 
-			dgvColaEspera.BackgroundColor = SystemColors.ButtonFace;
-			dgvColaEspera.ColumnHeadersHeight = 34;
-			dgvColaEspera.Location = new Point(24, 116);
-			dgvColaEspera.Name = "dgvColaEspera";
-			dgvColaEspera.RowHeadersWidth = 62;
-			dgvColaEspera.Size = new Size(560, 210);
-			dgvColaEspera.TabIndex = 3;
-			dgvColaEspera.CellDoubleClick += grillaPacienteDobleClick;
-			dgvColaEspera.CellFormatting += dgvPacientesAdmitidos_CellFormatting;
-			// 
-			// dgvPacientesAdmitidos
-			// 
-			dgvPacientesAdmitidos.BackgroundColor = SystemColors.ButtonFace;
-			dgvPacientesAdmitidos.ColumnHeadersHeight = 34;
-			dgvPacientesAdmitidos.Location = new Point(610, 116);
-			dgvPacientesAdmitidos.Name = "dgvPacientesAdmitidos";
-			dgvPacientesAdmitidos.RowHeadersWidth = 62;
-			dgvPacientesAdmitidos.Size = new Size(560, 210);
-			dgvPacientesAdmitidos.TabIndex = 5;
-			dgvPacientesAdmitidos.CellDoubleClick += grillaPacienteDobleClick;
-			dgvPacientesAdmitidos.CellFormatting += dgvPacientesAdmitidos_CellFormatting;
-			// 
-			// btnNuevoPaciente
-			// 
-			btnNuevoPaciente.BackColor = SystemColors.Highlight;
-			btnNuevoPaciente.ForeColor = SystemColors.ButtonHighlight;
-			btnNuevoPaciente.Location = new Point(24, 350);
-			btnNuevoPaciente.Name = "btnNuevoPaciente";
-			btnNuevoPaciente.Size = new Size(145, 38);
-			btnNuevoPaciente.TabIndex = 6;
-			btnNuevoPaciente.Text = "Agregar un Nuevo Paciente";
-			btnNuevoPaciente.UseVisualStyleBackColor = false;
-			btnNuevoPaciente.Click += btnNuevoPaciente_Click;
-			// 
-			// btnEvaluarPaciente
-			// 
-			btnEvaluarPaciente.BackColor = SystemColors.Highlight;
-			btnEvaluarPaciente.ForeColor = SystemColors.ButtonHighlight;
-			btnEvaluarPaciente.Location = new Point(183, 350);
-			btnEvaluarPaciente.Name = "btnEvaluarPaciente";
-			btnEvaluarPaciente.Size = new Size(150, 38);
-			btnEvaluarPaciente.TabIndex = 7;
-			btnEvaluarPaciente.Text = "Evaluar";
-			btnEvaluarPaciente.UseVisualStyleBackColor = false;
-			btnEvaluarPaciente.Click += btnEvaluarPaciente_Click;
-			// 
-			// btnObservaciones
-			// 
-			btnObservaciones.BackColor = SystemColors.Highlight;
-			btnObservaciones.ForeColor = SystemColors.ButtonHighlight;
-			btnObservaciones.Location = new Point(347, 350);
-			btnObservaciones.Name = "btnObservaciones";
-			btnObservaciones.Size = new Size(150, 38);
-			btnObservaciones.TabIndex = 8;
-			btnObservaciones.Text = "Observaciones";
-			btnObservaciones.UseVisualStyleBackColor = false;
-			btnObservaciones.Click += btnObservaciones_Click;
-			// 
-			// btnEstadisticas
-			// 
-			btnEstadisticas.BackColor = SystemColors.Highlight;
-			btnEstadisticas.ForeColor = SystemColors.ButtonHighlight;
-			btnEstadisticas.Location = new Point(511, 350);
-			btnEstadisticas.Name = "btnEstadisticas";
-			btnEstadisticas.Size = new Size(150, 38);
-			btnEstadisticas.TabIndex = 9;
-			btnEstadisticas.Text = "Estadísticas";
-			btnEstadisticas.UseVisualStyleBackColor = false;
-			btnEstadisticas.Click += btnEstadisticas_Click;
-			// 
-			// btnActualizar
-			// 
-			btnActualizar.BackColor = SystemColors.Highlight;
-			btnActualizar.ForeColor = SystemColors.ButtonHighlight;
-			btnActualizar.Location = new Point(675, 350);
-			btnActualizar.Name = "btnActualizar";
-			btnActualizar.Size = new Size(150, 38);
-			btnActualizar.TabIndex = 10;
-			btnActualizar.Text = "Actualizar";
-			btnActualizar.UseVisualStyleBackColor = false;
-			btnActualizar.Click += btnActualizar_Click;
-			// 
-			// btnSalir
-			// 
-			btnSalir.BackColor = SystemColors.ButtonFace;
-			btnSalir.FlatStyle = FlatStyle.Flat;
-			btnSalir.ForeColor = SystemColors.HotTrack;
-			btnSalir.Location = new Point(1020, 350);
-			btnSalir.Name = "btnSalir";
-			btnSalir.Size = new Size(150, 38);
-			btnSalir.TabIndex = 11;
-			btnSalir.Text = "Salir";
-			btnSalir.UseVisualStyleBackColor = false;
-			btnSalir.Click += btnSalir_Click;
-			// 
-			// progressBarEvaluacion
-			// 
-			progressBarEvaluacion.Location = new Point(24, 410);
-			progressBarEvaluacion.Name = "progressBarEvaluacion";
-			progressBarEvaluacion.Size = new Size(1146, 18);
-			progressBarEvaluacion.TabIndex = 12;
-			// 
-			// FrmPrincipal
-			// 
-			AutoScaleDimensions = new SizeF(7F, 15F);
-			AutoScaleMode = AutoScaleMode.Font;
-			BackColor = SystemColors.GradientInactiveCaption;
-			ClientSize = new Size(1195, 485);
-			Controls.Add(lblEstado);
-			Controls.Add(progressBarEvaluacion);
-			Controls.Add(btnSalir);
-			Controls.Add(btnActualizar);
-			Controls.Add(btnEstadisticas);
-			Controls.Add(btnObservaciones);
-			Controls.Add(btnEvaluarPaciente);
-			Controls.Add(btnNuevoPaciente);
-			Controls.Add(dgvPacientesAdmitidos);
-			Controls.Add(lblPacientesAdmitidos);
-			Controls.Add(dgvColaEspera);
-			Controls.Add(lblColaEspera);
-			Controls.Add(lblAyudaPrincipal);
-			Controls.Add(lblTitulo);
-			ForeColor = SystemColors.HotTrack;
-			FormBorderStyle = FormBorderStyle.FixedSingle;
-			MaximizeBox = false;
-			Name = "FrmPrincipal";
-			StartPosition = FormStartPosition.CenterScreen;
-			Text = "NeuroHealth Desktop - Principal";
-			((System.ComponentModel.ISupportInitialize)dgvColaEspera).EndInit();
-			((System.ComponentModel.ISupportInitialize)dgvPacientesAdmitidos).EndInit();
-			ResumeLayout(false);
-			PerformLayout();
-		}
-	}
+        private void InitializeComponent()
+        {
+            SuspendLayout();
+
+            // 1. Banner superior con degradado de marca
+            panelBanner = Tema.CrearBannerSuperior(
+                "NeuroHealth Desktop",
+                "Suite de Gestión de Guardia Médica, Admisión y Triaje Automatizado",
+                "Iniciando...",
+                86);
+
+            // 2. Fila de 4 tarjetas KPI (responsive 25% cada una)
+            panelKpis = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 104,
+                ColumnCount = 4,
+                RowCount = 1,
+                Padding = new Padding(16, 12, 16, 6),
+                BackColor = Tema.FondoApp
+            };
+            for (int i = 0; i < 4; i++)
+            {
+                panelKpis.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            }
+            panelKpis.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            panelKpis.Controls.Add(CrearTarjetaKpi("EN COLA DE ESPERA", "Pendientes de evaluación", Tema.Indigo, Tema.EsperaFondo, out lblKpiEsperaValor), 0, 0);
+            panelKpis.Controls.Add(CrearTarjetaKpi("URGENCIA ROJA", "Atención crítica inmediata", Tema.Rojo, Tema.RojoFondo, out lblKpiRojosValor), 1, 0);
+            panelKpis.Controls.Add(CrearTarjetaKpi("URGENCIA AMARILLA", "Riesgo clínico moderado", Tema.Amarillo, Tema.AmarilloFondo, out lblKpiAmarillosValor), 2, 0);
+            panelKpis.Controls.Add(CrearTarjetaKpi("PACIENTES ESTABLES", "Nivel verde en guardia", Tema.Verde, Tema.VerdeFondo, out lblKpiVerdesValor), 3, 0);
+
+            // 3. Contenedor central elástico 50% / 50% para las dos grillas (se estira al maximizar)
+            panelGrillas = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Padding = new Padding(16, 6, 16, 12),
+                BackColor = Tema.FondoApp
+            };
+            panelGrillas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            panelGrillas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            panelGrillas.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            dgvColaEspera = new DataGridView { Name = "dgvColaEspera", Dock = DockStyle.Fill };
+            dgvColaEspera.CellDoubleClick += grillaPacienteDobleClick;
+            dgvColaEspera.CellFormatting += dgvPacientesAdmitidos_CellFormatting;
+
+            dgvPacientesAdmitidos = new DataGridView { Name = "dgvPacientesAdmitidos", Dock = DockStyle.Fill };
+            dgvPacientesAdmitidos.CellDoubleClick += grillaPacienteDobleClick;
+            dgvPacientesAdmitidos.CellFormatting += dgvPacientesAdmitidos_CellFormatting;
+
+            Panel cardEspera = CrearTarjetaGrilla(
+                "Pacientes en Espera (Recepción FIFO)",
+                Tema.Indigo,
+                Tema.EsperaFondo,
+                dgvColaEspera,
+                out lblColaEspera,
+                out lblBadgeEspera);
+            cardEspera.Margin = new Padding(6, 4, 8, 4);
+
+            Panel cardAdmitidos = CrearTarjetaGrilla(
+                "Guardia Activa (Pacientes Evaluados)",
+                Tema.Esmeralda,
+                Tema.VerdeFondo,
+                dgvPacientesAdmitidos,
+                out lblPacientesAdmitidos,
+                out lblBadgeAdmitidos);
+            cardAdmitidos.Margin = new Padding(8, 4, 6, 4);
+
+            panelGrillas.Controls.Add(cardEspera, 0, 0);
+            panelGrillas.Controls.Add(cardAdmitidos, 1, 0);
+
+            // 4. Barra inferior de acciones y estado
+            panelInferior = new Panel
+            {
+                Dock = DockStyle.Bottom,
+                Size = new Size(1240, 96),
+                BackColor = Color.White,
+                Padding = new Padding(22, 12, 22, 10)
+            };
+            panelInferior.Controls.Add(new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 1,
+                BackColor = Tema.BordeTarjeta
+            });
+
+            btnNuevoPaciente = new Button
+            {
+                Name = "btnNuevoPaciente",
+                Text = "+  Nuevo Paciente",
+                Location = new Point(22, 16),
+                Size = new Size(168, 42),
+                TabIndex = 1
+            };
+            Tema.ConfigurarBoton(btnNuevoPaciente, Tema.Indigo, Tema.IndigoHover);
+            btnNuevoPaciente.Click += btnNuevoPaciente_Click;
+
+            btnEvaluarPaciente = new Button
+            {
+                Name = "btnEvaluarPaciente",
+                Text = "Evaluar Triaje",
+                Location = new Point(202, 16),
+                Size = new Size(160, 42),
+                TabIndex = 2
+            };
+            Tema.ConfigurarBoton(btnEvaluarPaciente, Tema.Esmeralda, Tema.EsmeraldaHover);
+            btnEvaluarPaciente.Click += btnEvaluarPaciente_Click;
+
+            btnObservaciones = new Button
+            {
+                Name = "btnObservaciones",
+                Text = "Observaciones",
+                Location = new Point(374, 16),
+                Size = new Size(156, 42),
+                TabIndex = 3
+            };
+            Tema.ConfigurarBoton(btnObservaciones, Tema.Cian, Tema.CianHover);
+            btnObservaciones.Click += btnObservaciones_Click;
+
+            btnEstadisticas = new Button
+            {
+                Name = "btnEstadisticas",
+                Text = "Estadísticas",
+                Location = new Point(542, 16),
+                Size = new Size(152, 42),
+                TabIndex = 4
+            };
+            Tema.ConfigurarBoton(btnEstadisticas, Tema.Violeta, Tema.VioletaHover);
+            btnEstadisticas.Click += btnEstadisticas_Click;
+
+            btnActualizar = new Button
+            {
+                Name = "btnActualizar",
+                Text = "Actualizar",
+                Location = new Point(706, 16),
+                Size = new Size(134, 42),
+                TabIndex = 5
+            };
+            Tema.ConfigurarBoton(btnActualizar, Tema.EsperaFondo, ColorTranslator.FromHtml("#C7D2FE"), Tema.Indigo, ColorTranslator.FromHtml("#A5B4FC"));
+            btnActualizar.Click += btnActualizar_Click;
+
+            btnSalir = new Button
+            {
+                Name = "btnSalir",
+                Text = "Salir",
+                Location = new Point(1086, 16),
+                Size = new Size(130, 42),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                TabIndex = 6
+            };
+            Tema.ConfigurarBoton(btnSalir, Tema.RojoFondo, ColorTranslator.FromHtml("#FECDD3"), Tema.Rojo, ColorTranslator.FromHtml("#FDA4AF"));
+            btnSalir.Click += btnSalir_Click;
+
+            lblEstado = new Label
+            {
+                Name = "lblEstado",
+                AutoSize = true,
+                Location = new Point(24, 68),
+                ForeColor = Tema.TextoSecundario,
+                Font = new Font("Segoe UI", 9F),
+                Text = "Iniciando sistema..."
+            };
+
+            progressBarEvaluacion = new ProgressBar
+            {
+                Name = "progressBarEvaluacion",
+                Location = new Point(450, 68),
+                Size = new Size(766, 16),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                Visible = false
+            };
+
+            panelInferior.Controls.Add(btnNuevoPaciente);
+            panelInferior.Controls.Add(btnEvaluarPaciente);
+            panelInferior.Controls.Add(btnObservaciones);
+            panelInferior.Controls.Add(btnEstadisticas);
+            panelInferior.Controls.Add(btnActualizar);
+            panelInferior.Controls.Add(btnSalir);
+            panelInferior.Controls.Add(lblEstado);
+            panelInferior.Controls.Add(progressBarEvaluacion);
+
+            // Configuración de la ventana principal: MAXIMIZABLE y REDIMENSIONABLE
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1240, 690);
+            MinimumSize = new Size(1060, 600);
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = true;
+            MinimizeBox = true;
+            StartPosition = FormStartPosition.CenterScreen;
+            Name = "FrmPrincipal";
+            Text = "NeuroHealth Desktop";
+
+            // Orden de Dock en WinForms: Fill se agrega primero, luego Bottom y Top
+            Controls.Add(panelGrillas);
+            Controls.Add(panelInferior);
+            Controls.Add(panelKpis);
+            Controls.Add(panelBanner);
+
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        private static Panel CrearTarjetaKpi(string titulo, string subtitulo, Color acento, Color fondoSuave, out Label lblValor)
+        {
+            Panel card = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Size = new Size(280, 80),
+                Margin = new Padding(6, 2, 6, 2),
+                BackColor = Color.White,
+                Padding = new Padding(14, 10, 14, 10)
+            };
+
+            Panel barraTop = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 5,
+                BackColor = acento
+            };
+
+            Label lblTit = new Label
+            {
+                Text = titulo,
+                AutoSize = true,
+                Location = new Point(14, 14),
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                ForeColor = acento
+            };
+
+            Label lblSub = new Label
+            {
+                Text = subtitulo,
+                AutoSize = true,
+                Location = new Point(14, 52),
+                Font = new Font("Segoe UI", 8.5F),
+                ForeColor = Tema.TextoSecundario
+            };
+
+            lblValor = new Label
+            {
+                Text = "0",
+                AutoSize = false,
+                Size = new Size(76, 46),
+                Location = new Point(card.Width - 90, 16),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                TextAlign = ContentAlignment.MiddleCenter,
+                BackColor = fondoSuave,
+                ForeColor = acento,
+                Font = new Font("Segoe UI", 17F, FontStyle.Bold)
+            };
+
+            card.Controls.Add(lblValor);
+            card.Controls.Add(lblTit);
+            card.Controls.Add(lblSub);
+            card.Controls.Add(barraTop);
+            return card;
+        }
+
+        private static Panel CrearTarjetaGrilla(
+            string titulo,
+            Color acento,
+            Color fondoBadge,
+            DataGridView grilla,
+            out Label lblTituloSeccion,
+            out Label lblBadgeCantidad)
+        {
+            Panel card = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White,
+                Padding = new Padding(1, 0, 1, 1)
+            };
+
+            Panel barraTop = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 5,
+                BackColor = acento
+            };
+
+            Panel headerCard = new Panel
+            {
+                Dock = DockStyle.Top,
+                Size = new Size(560, 46),
+                BackColor = Color.White
+            };
+
+            lblTituloSeccion = new Label
+            {
+                Text = titulo,
+                AutoSize = true,
+                Location = new Point(14, 12),
+                Font = new Font("Segoe UI", 11F, FontStyle.Bold),
+                ForeColor = Tema.TextoPrincipal
+            };
+
+            lblBadgeCantidad = new Label
+            {
+                Text = "0 registros",
+                AutoSize = false,
+                Size = new Size(110, 26),
+                Location = new Point(headerCard.Width - 126, 10),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                TextAlign = ContentAlignment.MiddleCenter,
+                BackColor = fondoBadge,
+                ForeColor = acento,
+                Font = new Font("Segoe UI Semibold", 8.5F)
+            };
+
+            headerCard.Controls.Add(lblTituloSeccion);
+            headerCard.Controls.Add(lblBadgeCantidad);
+
+            Panel contenedorTabla = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(10, 0, 10, 10),
+                BackColor = Color.White
+            };
+            contenedorTabla.Controls.Add(grilla);
+
+            card.Controls.Add(contenedorTabla);
+            card.Controls.Add(headerCard);
+            card.Controls.Add(barraTop);
+            return card;
+        }
+    }
 }

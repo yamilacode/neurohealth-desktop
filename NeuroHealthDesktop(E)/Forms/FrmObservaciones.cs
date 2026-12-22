@@ -9,16 +9,22 @@ namespace NeuroHealthDesktop.Forms
     {
         private ServicioObservaciones servicioObservaciones;
 
-        public FrmObservaciones(ServicioObservaciones servicioObservaciones)
+        public FrmObservaciones(ServicioObservaciones servicioObservaciones, long? dniInicial = null)
         {
             InitializeComponent();
-            Tema.AplicarFormulario(this);
+            Tema.InicializarVentana(this);
             this.servicioObservaciones = servicioObservaciones;
             txtDni.MaxLength = 9;
             txtObservacion.MaxLength = 500;
+
+            if (dniInicial.HasValue && dniInicial.Value > 0)
+            {
+                txtDni.Text = dniInicial.Value.ToString();
+                CargarObservaciones(dniInicial.Value);
+            }
         }
 
-        private void btnAgregar_Click(object sender, EventArgs e)
+        private void btnAgregar_Click(object? sender, EventArgs e)
         {
             // 1. Obtenemos y validamos el DNI ingresado
             long dni = ObtenerDni();
@@ -47,7 +53,7 @@ namespace NeuroHealthDesktop.Forms
             }
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e)
+        private void btnBuscar_Click(object? sender, EventArgs e)
         {
             long dni = ObtenerDni();
             if (dni != 0)
@@ -97,7 +103,7 @@ namespace NeuroHealthDesktop.Forms
             return dniInt;
         }
 
-        private void btnCerrar_Click(object sender, EventArgs e)
+        private void btnCerrar_Click(object? sender, EventArgs e)
         {
             Close();
         }

@@ -9,7 +9,7 @@
     <ApplicationTitle>NeuroHealth Desktop</ApplicationTitle>
     <Product>NeuroHealth Desktop</Product>
     <Authors>Yamila Peña</Authors>
-    <Version>2.1.0</Version>
+    <Version>2.2.0</Version>
     <ApplicationIcon>Assets\neurohealth.ico</ApplicationIcon>
   </PropertyGroup>
 

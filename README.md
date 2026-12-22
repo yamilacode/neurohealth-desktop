@@ -10,9 +10,9 @@ Aplicación de escritorio para Windows desarrollada en **C# y .NET (Windows Form
 
 El proyecto incluye un instalador nativo para Windows 10/11 (**autocontenido**, sin requerir que el equipo destino tenga instalado el runtime de .NET 10 ni SQL Server):
 
-- **[Descargar NeuroHealthSetup-2.1.0.exe (Instalador Windows x64)](https://github.com/yamilacode/neurohealth-desktop/releases/download/v2.1.0/NeuroHealthSetup-2.1.0.exe)** *(o ver todas las versiones en [GitHub Releases](https://github.com/yamilacode/neurohealth-desktop/releases))*
+- **[Descargar NeuroHealthSetup-2.2.0.exe (Instalador Windows x64)](https://github.com/yamilacode/neurohealth-desktop/releases/download/v2.2.0/NeuroHealthSetup-2.2.0.exe)** *(o ver todas las versiones en [GitHub Releases](https://github.com/yamilacode/neurohealth-desktop/releases))*
 
-1. Descargar y ejecutar **`NeuroHealthSetup-2.1.0.exe`**.
+1. Descargar y ejecutar **`NeuroHealthSetup-2.2.0.exe`**.
 2. Seguir el asistente de instalación (permite crear acceso directo en el Escritorio y en el Menú Inicio, e incluye desinstalador estándar de Windows).
 3. Al abrirse, si el equipo cuenta con SQL Server / LocalDB y la base `NeuroHealthDB`, se conectará automáticamente; de lo contrario operará con persistencia local en `%LOCALAPPDATA%\NeuroHealthDesktop\Datos`.
 

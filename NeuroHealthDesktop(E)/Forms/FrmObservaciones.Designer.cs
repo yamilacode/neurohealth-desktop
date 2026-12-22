@@ -1,19 +1,16 @@
-﻿namespace NeuroHealthDesktop.Forms
+﻿#nullable enable
+namespace NeuroHealthDesktop.Forms
 {
     partial class FrmObservaciones
     {
-        private System.ComponentModel.IContainer components = null;
-        private Label lblTitulo;
-        private Label lblDni;
-        private Label lblObservacion;
-        private Label lblListado;
-        private Label lblAyuda;
-        private TextBox txtDni;
-        private TextBox txtObservacion;
-        private Button btnBuscar;
-        private Button btnAgregar;
-        private Button btnCerrar;
-        private ListBox lstObservaciones;
+        private System.ComponentModel.IContainer? components = null;
+        private Panel panelBanner = null!;
+        private TextBox txtDni = null!;
+        private TextBox txtObservacion = null!;
+        private Button btnBuscar = null!;
+        private Button btnAgregar = null!;
+        private Button btnCerrar = null!;
+        private ListBox lstObservaciones = null!;
 
         protected override void Dispose(bool disposing)
         {
@@ -23,164 +20,190 @@
 
         private void InitializeComponent()
         {
-            lblTitulo = new Label();
-            lblDni = new Label();
-            lblObservacion = new Label();
-            lblListado = new Label();
-            lblAyuda = new Label();
-            txtDni = new TextBox();
-            txtObservacion = new TextBox();
-            btnBuscar = new Button();
-            btnAgregar = new Button();
-            btnCerrar = new Button();
-            lstObservaciones = new ListBox();
             SuspendLayout();
-            // 
-            // lblTitulo
-            // 
-            lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblTitulo.ForeColor = SystemColors.HighlightText;
-            lblTitulo.Location = new Point(29, 30);
-            lblTitulo.Margin = new Padding(4, 0, 4, 0);
-            lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(246, 45);
-            lblTitulo.TabIndex = 0;
-            lblTitulo.Text = "Observaciones ";
-            // 
-            // lblDni
-            // 
-            lblDni.AutoSize = true;
-            lblDni.ForeColor = SystemColors.HighlightText;
-            lblDni.Location = new Point(34, 157);
-            lblDni.Margin = new Padding(4, 0, 4, 0);
-            lblDni.Name = "lblDni";
-            lblDni.Size = new Size(143, 25);
-            lblDni.TabIndex = 2;
-            lblDni.Text = "DNI del paciente";
-            // 
-            // lblObservacion
-            // 
-            lblObservacion.AutoSize = true;
-            lblObservacion.ForeColor = SystemColors.HighlightText;
-            lblObservacion.Location = new Point(34, 230);
-            lblObservacion.Margin = new Padding(4, 0, 4, 0);
-            lblObservacion.Name = "lblObservacion";
-            lblObservacion.Size = new Size(111, 25);
-            lblObservacion.TabIndex = 5;
-            lblObservacion.Text = "Observación";
-            // 
-            // lblListado
-            // 
-            lblListado.AutoSize = true;
-            lblListado.ForeColor = SystemColors.HighlightText;
-            lblListado.Location = new Point(34, 433);
-            lblListado.Margin = new Padding(4, 0, 4, 0);
-            lblListado.Name = "lblListado";
-            lblListado.Size = new Size(212, 25);
-            lblListado.TabIndex = 8;
-            lblListado.Text = "Listado de observaciones";
-            // 
-            // lblAyuda
-            // 
-            lblAyuda.AutoSize = true;
-            lblAyuda.ForeColor = SystemColors.HighlightText;
-            lblAyuda.Location = new Point(34, 92);
-            lblAyuda.Margin = new Padding(4, 0, 4, 0);
-            lblAyuda.Name = "lblAyuda";
-            lblAyuda.Size = new Size(896, 25);
-            lblAyuda.TabIndex = 1;
-            lblAyuda.Text = "Registro de Observaciones Médicas - Busque un paciente por DNI para registrar o consultar su evolución clínica.";
-            // 
-            // txtDni
-            // 
-            txtDni.Location = new Point(214, 150);
-            txtDni.Margin = new Padding(4, 5, 4, 5);
-            txtDni.Name = "txtDni";
-            txtDni.Size = new Size(255, 31);
-            txtDni.TabIndex = 3;
-            // 
-            // txtObservacion
-            // 
-            txtObservacion.Location = new Point(214, 225);
-            txtObservacion.Margin = new Padding(4, 5, 4, 5);
-            txtObservacion.Multiline = true;
-            txtObservacion.Name = "txtObservacion";
-            txtObservacion.Size = new Size(741, 156);
-            txtObservacion.TabIndex = 6;
-            // 
-            // btnBuscar
-            // 
-            btnBuscar.BackColor = SystemColors.HotTrack;
-            btnBuscar.ForeColor = SystemColors.ButtonHighlight;
-            btnBuscar.Location = new Point(498, 140);
-            btnBuscar.Margin = new Padding(4, 5, 4, 5);
-            btnBuscar.Name = "btnBuscar";
-            btnBuscar.Size = new Size(214, 50);
-            btnBuscar.TabIndex = 4;
-            btnBuscar.Text = " Buscar";
-            btnBuscar.UseVisualStyleBackColor = false;
+
+            panelBanner = Tema.CrearBannerSuperior(
+                "Evolución y Observaciones Médicas",
+                "Busque un paciente evaluado por DNI para consultar o registrar nuevas notas clínicas (orden LIFO)",
+                null,
+                78);
+
+            // Panel superior de búsqueda y carga de nueva observación
+            Panel contenedorTop = new Panel
+            {
+                Dock = DockStyle.Top,
+                Size = new Size(980, 200),
+                Padding = new Padding(20, 14, 20, 8),
+                BackColor = Tema.FondoApp
+            };
+
+            Panel cardCarga = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Size = new Size(940, 178),
+                BackColor = Color.White
+            };
+            cardCarga.Controls.Add(new Panel { Dock = DockStyle.Top, Height = 5, BackColor = Tema.Cian });
+
+            Label lblDni = new Label
+            {
+                Text = "DNI del paciente",
+                AutoSize = true,
+                Location = new Point(20, 22),
+                Font = new Font("Segoe UI Semibold", 9.5F),
+                ForeColor = Tema.TextoPrincipal
+            };
+
+            txtDni = new TextBox
+            {
+                Name = "txtDni",
+                Location = new Point(155, 19),
+                Size = new Size(210, 26),
+                Font = new Font("Segoe UI", 10F),
+                TabIndex = 1
+            };
+
+            btnBuscar = new Button
+            {
+                Name = "btnBuscar",
+                Text = "Buscar Historial",
+                Location = new Point(380, 15),
+                Size = new Size(160, 34),
+                TabIndex = 2
+            };
+            Tema.ConfigurarBoton(btnBuscar, Tema.Cian, Tema.CianHover);
             btnBuscar.Click += btnBuscar_Click;
-            // 
-            // btnAgregar
-            // 
-            btnAgregar.BackColor = SystemColors.HotTrack;
-            btnAgregar.ForeColor = SystemColors.ButtonHighlight;
-            btnAgregar.Location = new Point(986, 225);
-            btnAgregar.Margin = new Padding(4, 5, 4, 5);
-            btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(214, 63);
-            btnAgregar.TabIndex = 7;
-            btnAgregar.Text = "Agregar";
-            btnAgregar.UseVisualStyleBackColor = false;
+
+            Label lblObservacion = new Label
+            {
+                Text = "Nueva nota clínica",
+                AutoSize = true,
+                Location = new Point(20, 68),
+                Font = new Font("Segoe UI Semibold", 9.5F),
+                ForeColor = Tema.TextoPrincipal
+            };
+
+            txtObservacion = new TextBox
+            {
+                Name = "txtObservacion",
+                Multiline = true,
+                Location = new Point(155, 64),
+                Size = new Size(585, 96),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                BorderStyle = BorderStyle.FixedSingle,
+                Font = new Font("Segoe UI", 9.5F),
+                TabIndex = 3
+            };
+
+            btnAgregar = new Button
+            {
+                Name = "btnAgregar",
+                Text = "+  Agregar Nota",
+                Location = new Point(756, 64),
+                Size = new Size(164, 42),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                TabIndex = 4
+            };
+            Tema.ConfigurarBoton(btnAgregar, Tema.Indigo, Tema.IndigoHover);
             btnAgregar.Click += btnAgregar_Click;
-            // 
-            // btnCerrar
-            // 
-            btnCerrar.BackColor = SystemColors.HotTrack;
-            btnCerrar.ForeColor = SystemColors.HighlightText;
-            btnCerrar.Location = new Point(986, 767);
-            btnCerrar.Margin = new Padding(4, 5, 4, 5);
-            btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(214, 58);
-            btnCerrar.TabIndex = 10;
-            btnCerrar.Text = "Cerrar";
-            btnCerrar.UseVisualStyleBackColor = false;
+
+            cardCarga.Controls.Add(lblDni);
+            cardCarga.Controls.Add(txtDni);
+            cardCarga.Controls.Add(btnBuscar);
+            cardCarga.Controls.Add(lblObservacion);
+            cardCarga.Controls.Add(txtObservacion);
+            cardCarga.Controls.Add(btnAgregar);
+            contenedorTop.Controls.Add(cardCarga);
+
+            // Panel central elástico para el listado de observaciones (crece al maximizar)
+            Panel contenedorLista = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(20, 6, 20, 14),
+                BackColor = Tema.FondoApp
+            };
+
+            Panel cardLista = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White
+            };
+
+            Panel barraTopLista = new Panel { Dock = DockStyle.Top, Height = 5, BackColor = Tema.Indigo };
+            Panel headerLista = new Panel { Dock = DockStyle.Top, Height = 38, BackColor = Color.White };
+            headerLista.Controls.Add(new Label
+            {
+                Text = "Historial de Observaciones Registradas (Más recientes arriba)",
+                AutoSize = true,
+                Location = new Point(16, 10),
+                Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
+                ForeColor = Tema.Indigo
+            });
+
+            Panel cuerpoLista = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(16, 4, 16, 16),
+                BackColor = Color.White
+            };
+
+            lstObservaciones = new ListBox
+            {
+                Name = "lstObservaciones",
+                Dock = DockStyle.Fill,
+                BorderStyle = BorderStyle.FixedSingle,
+                BackColor = Tema.FilaAlterna,
+                ForeColor = Tema.TextoPrincipal,
+                Font = new Font("Segoe UI", 10F),
+                ItemHeight = 22,
+                TabIndex = 5
+            };
+            cuerpoLista.Controls.Add(lstObservaciones);
+
+            cardLista.Controls.Add(cuerpoLista);
+            cardLista.Controls.Add(headerLista);
+            cardLista.Controls.Add(barraTopLista);
+            contenedorLista.Controls.Add(cardLista);
+
+            // Barra inferior
+            Panel panelInferior = new Panel
+            {
+                Dock = DockStyle.Bottom,
+                Size = new Size(980, 64),
+                BackColor = Color.White
+            };
+            panelInferior.Controls.Add(new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Tema.BordeTarjeta });
+
+            btnCerrar = new Button
+            {
+                Name = "btnCerrar",
+                Text = "Cerrar",
+                Location = new Point(820, 12),
+                Size = new Size(140, 38),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                TabIndex = 6
+            };
+            Tema.ConfigurarBoton(btnCerrar, Tema.EsperaFondo, ColorTranslator.FromHtml("#C7D2FE"), Tema.Indigo, ColorTranslator.FromHtml("#A5B4FC"));
             btnCerrar.Click += btnCerrar_Click;
-            // 
-            // lstObservaciones
-            // 
-            lstObservaciones.Location = new Point(34, 475);
-            lstObservaciones.Margin = new Padding(4, 5, 4, 5);
-            lstObservaciones.Name = "lstObservaciones";
-            lstObservaciones.Size = new Size(1164, 254);
-            lstObservaciones.TabIndex = 9;
-            // 
-            // FrmObservaciones
-            // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            panelInferior.Controls.Add(btnCerrar);
+
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.MenuHighlight;
-            ClientSize = new Size(1243, 858);
-            Controls.Add(lblTitulo);
-            Controls.Add(lblAyuda);
-            Controls.Add(lblDni);
-            Controls.Add(txtDni);
-            Controls.Add(btnBuscar);
-            Controls.Add(lblObservacion);
-            Controls.Add(txtObservacion);
-            Controls.Add(btnAgregar);
-            Controls.Add(lblListado);
-            Controls.Add(lstObservaciones);
-            Controls.Add(btnCerrar);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 5, 4, 5);
-            MaximizeBox = false;
-            Name = "FrmObservaciones";
+            ClientSize = new Size(980, 620);
+            MinimumSize = new Size(820, 520);
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = true;
+            MinimizeBox = true;
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Observaciones";
+            Name = "FrmObservaciones";
+            Text = "NeuroHealth Desktop — Observaciones Médicas";
+
+            Controls.Add(contenedorLista);
+            Controls.Add(panelInferior);
+            Controls.Add(contenedorTop);
+            Controls.Add(panelBanner);
+
             ResumeLayout(false);
-            PerformLayout();
         }
     }
 }

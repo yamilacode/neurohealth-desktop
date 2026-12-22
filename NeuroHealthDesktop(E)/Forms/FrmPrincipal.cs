@@ -17,10 +17,13 @@ namespace NeuroHealthDesktop.Forms
 		private ServicioPacientes servicioPacientes;
 		private ServicioObservaciones servicioObservaciones;
 		private string motorPersistenciaActivo = string.Empty;
+		private static readonly Font FuenteNivel = new Font("Segoe UI Semibold", 9.5F);
 
 		public FrmPrincipal()
 		{
 			InitializeComponent();
+			Tema.AplicarFormulario(this);
+			Controls.Add(new Panel { Dock = DockStyle.Top, Height = 5, BackColor = Tema.Primario });
 
 			Icon? iconoApp = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 			if (iconoApp != null)
@@ -224,34 +227,14 @@ namespace NeuroHealthDesktop.Forms
 			}
 
 			// Pintamos la celda de estado/urgencia según el nivel del paciente
-			DataGridViewCell celda = grilla.Rows[e.RowIndex].Cells[e.ColumnIndex];
-			switch (nivel)
-			{
-				case NivelUrgencia.Rojo:
-					{
-						celda.Style.BackColor = Color.LightCoral;
-						celda.Style.ForeColor = Color.Black;
-						break;
-					}
-				case NivelUrgencia.Amarillo:
-					{
-						celda.Style.BackColor = Color.Khaki;
-						celda.Style.ForeColor = Color.Black;
-						break;
-					}
-				case NivelUrgencia.Verde:
-					{
-						celda.Style.BackColor = Color.LightGreen;
-						celda.Style.ForeColor = Color.Black;
-						break;
-					}
-				case NivelUrgencia.SinEvaluar:
-					{
-						celda.Style.BackColor = Color.Gainsboro;
-						celda.Style.ForeColor = Color.Black;
-						break;
-					}
-			}
+			// Se usa e.CellStyle (y no celda.Style) para no disparar un repintado infinito de la grilla
+			(Color fondo, Color texto) = Tema.ColoresNivel(nivel);
+			e.CellStyle!.BackColor = fondo;
+			e.CellStyle.ForeColor = texto;
+			e.CellStyle.SelectionBackColor = fondo;
+			e.CellStyle.SelectionForeColor = texto;
+			e.CellStyle.Font = FuenteNivel;
+			e.CellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 		}
 
 		// Al darle doble click a algún paciente en cualquiera de las 2 grillas, muestra su descripción en un MessageBox

@@ -12,6 +12,7 @@ namespace NeuroHealthDesktop.Forms
         public FrmObservaciones(ServicioObservaciones servicioObservaciones)
         {
             InitializeComponent();
+            Tema.AplicarFormulario(this);
             this.servicioObservaciones = servicioObservaciones;
             txtDni.MaxLength = 9;
             txtObservacion.MaxLength = 500;

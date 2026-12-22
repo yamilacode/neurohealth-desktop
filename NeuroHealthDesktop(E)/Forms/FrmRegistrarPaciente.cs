@@ -11,6 +11,7 @@ namespace NeuroHealthDesktop.Forms
         public FrmRegistrarPaciente(ServicioPacientes servicioPacientes)
         {
             InitializeComponent();
+            Tema.AplicarFormulario(this);
             this.servicioPacientes = servicioPacientes;
             CargarCombos();
             ConfigurarEstadoInicial();
